@@ -6,8 +6,11 @@
 添加枚举HandleType：比如LOG_ANALYZE(5, LogMessage.class, 2),日志分析
 
 client：
-String logMessageJsonString=“{name:value}”
-DefaultMessageSender.send(HandleType.LOG_ANALYZE,json);
+        LogMessage logMessage = new LogMessage();
+        logMessage.setClassName("com.bird.xxx");
+        logMessage.setMessage("it is error message cause!");
+        logMessage.setLevel(1);
+        DefaultMessageSender.send(HandleType.LOG_ANALYZE, JSON.toJSONString(logMessage));
 
 server: 
 @Component

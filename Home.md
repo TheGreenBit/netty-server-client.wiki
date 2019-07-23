@@ -1,9 +1,13 @@
 简单的netty-client-server交互demo
+屏蔽了netty交互细节，客户端只用关注发送消息类型，以及消息内容
+服务端只用关注接收消息类型，以及该消息类型的处理方式
+
+例子：
 添加枚举HandleType：比如LOG_ANALYZE(5, LogMessage.class, 2),日志分析
 
-LogMessage jsonParameter={}
-
-client：DefaultMessageSender.send(HandleType.LOG_ANALYZE,json);
+client：
+String logMessageJsonString=“{name:value}”
+DefaultMessageSender.send(HandleType.LOG_ANALYZE,json);
 
 server: 
 @Component
